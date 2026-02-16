@@ -1,0 +1,134 @@
+{
+	"info": {
+		"_postman_id": "76176787-9f02-44bb-a0b9-dd63a63480af",
+		"name": "Order And Payment",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Order",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Idempotency-Key",
+						"value": "key-123"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"customerId\": \"cust1\",\n    \"currency\": \"INR\",\n    \"items\": [\n      {\n        \"productId\": \"p1\",\n        \"name\": \"Product 1\",\n        \"unitPrice\": 100.00,\n        \"quantity\": 2\n      }\n    ],\n    \"tax\": 10.00,\n    \"shippingFee\": 20.00,\n    \"paymentMethod\": \"CARD\"\n  }"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/orders",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Payment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Idempotency-Key",
+						"value": "pay-key-123"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"method\": \"CARD\",\n    \"currency\": \"INR\"\n  }"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/orders/6ba78a1d-371a-4186-aae4-ddca996ec0af/payments",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"orders",
+						"6ba78a1d-371a-4186-aae4-ddca996ec0af",
+						"payments"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Capture Payment",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/payments/387145c8-bb13-49d2-aeca-0c437bdd7431/capture",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"payments",
+						"387145c8-bb13-49d2-aeca-0c437bdd7431",
+						"capture"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Confirm Order",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"newStatus\": \"CONFIRMED\",\r\n    \"reason\": \"Payment captured\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/orders/6ba78a1d-371a-4186-aae4-ddca996ec0af/status",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"orders",
+						"6ba78a1d-371a-4186-aae4-ddca996ec0af",
+						"status"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
